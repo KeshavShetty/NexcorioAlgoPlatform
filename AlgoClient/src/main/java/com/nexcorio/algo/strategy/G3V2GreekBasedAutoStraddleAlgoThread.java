@@ -28,6 +28,8 @@ public class G3V2GreekBasedAutoStraddleAlgoThread extends G3BaseClass implements
 	public boolean waitForIdealEntry = false;
 	public Integer dependentInstrumentId = null;
 	
+	public float firstOrderDelta = -1f;
+	
 	public G3V2GreekBasedAutoStraddleAlgoThread(Long napAlgoId, String backTestDateStr) {
 		super(napAlgoId);
 		initializeParameters(backTestDateStr);
@@ -225,7 +227,9 @@ public class G3V2GreekBasedAutoStraddleAlgoThread extends G3BaseClass implements
 						}
 					}
 				} else { // Zero legs
-					entryStraddleOptionNames = getStraddleOptionNamesByDeltaOptimised(baseDelta, this.optimalHedgeDistance);
+					float delta2Use = baseDelta;
+					if (firstOrderDelta > 0f && this.noOfOrders==0) delta2Use = firstOrderDelta;
+					entryStraddleOptionNames = getStraddleOptionNamesByDeltaOptimised(delta2Use, this.optimalHedgeDistance);
 					indexWhenStraddleFormed = this.instrumentLtp;
 					if (Math.abs(v2GreekValueDiff) > v2ExitCutOff) { // Directional from beginning
 						if (v2GreekValueDiff > 0 ) { // Index going up or CE raising, Take position in PE
@@ -334,6 +338,14 @@ public class G3V2GreekBasedAutoStraddleAlgoThread extends G3BaseClass implements
 				fieldname = "drOTMAccumulatedChangein5secCeGamma as peGreek, drOTMAccumulatedChangein5secPeGamma as ceGreek";
 			} else if (greekname.equalsIgnoreCase("V2ExtltdVega")) {
 				fieldname = "extlimitedotmaccml5seccevega as peGreek, extlimitedotmaccml5secpevega as ceGreek";
+			} else if (greekname.equalsIgnoreCase("V2OTMAccmlChangeInVeGamma")) {
+				fieldname = "drotmaccumulatedchangein5seccevegamma as peGreek, drotmaccumulatedchangein5secpevegamma as ceGreek";
+			} else if (greekname.equalsIgnoreCase("V2SelctT5AccmlChangeInGamma")) {
+				fieldname = "drselectedstrikeaccumulatedt5changein5seccegamma as peGreek, drselectedstrikeaccumulatedt5changein5secpegamma as ceGreek";
+			} else if (greekname.equalsIgnoreCase("V2OtmT5AccmlChangeInGamma")) {
+				fieldname = "drotmaccumulatedt5changein5seccegamma as peGreek, drotmaccumulatedt5changein5secpegamma as ceGreek";
+			} else if (greekname.equalsIgnoreCase("V2SelctdAccmlChangeInGamma")) {
+				fieldname = "drselectedstrikeaccumulatedchangein5seccegamma as peGreek, drselectedstrikeaccumulatedchangein5secpegamma as ceGreek";
 			}
 			
 			

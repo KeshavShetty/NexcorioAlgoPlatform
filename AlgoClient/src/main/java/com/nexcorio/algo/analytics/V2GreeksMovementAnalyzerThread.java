@@ -66,6 +66,9 @@ public class V2GreeksMovementAnalyzerThread extends AnalyticsBaseClass implement
 	private float drSelectedStrikeAccumulatedChangein5secCeTheta =0f;
 	private float drSelectedStrikeAccumulatedChangein5secPeTheta =0f;
 	
+	private float drSelectedStrikeAccumulatedChangein5secCeGamma =0f;
+	private float drSelectedStrikeAccumulatedChangein5secPeGamma =0f;
+	
 	private float drSelectedStrikeAccumulatedChangein5secCeLtp =0f;
 	private float drSelectedStrikeAccumulatedChangein5secPeLtp =0f;
 	
@@ -78,8 +81,14 @@ public class V2GreeksMovementAnalyzerThread extends AnalyticsBaseClass implement
 	private float drSelectedStrikeAccumulatedT5Changein5secCeTheta =0f;
 	private float drSelectedStrikeAccumulatedT5Changein5secPeTheta =0f;
 	
+	private float drSelectedStrikeAccumulatedT5Changein5secCeGamma =0f;
+	private float drSelectedStrikeAccumulatedT5Changein5secPeGamma =0f;
+	
 	private float drOTMAccumulatedT5Changein5secCeTheta = 0f;
 	private float drOTMAccumulatedT5Changein5secPeTheta = 0f;
+	
+	private float drOTMAccumulatedT5Changein5secCeGamma = 0f;
+	private float drOTMAccumulatedT5Changein5secPeGamma = 0f;
 	
 	private List<OptionGreek> prevCeOptionGreeks = new ArrayList<OptionGreek>();
 	private List<OptionGreek> prevPeOptionGreeks = new ArrayList<OptionGreek>();
@@ -453,6 +462,9 @@ public class V2GreeksMovementAnalyzerThread extends AnalyticsBaseClass implement
 			float drSelectedStrikeChangein5secCeTheta = 0f;
 			float drSelectedStrikeChangein5secPeTheta = 0f;
 			
+			float drSelectedStrikeChangein5secCeGamma = 0f;
+			float drSelectedStrikeChangein5secPeGamma  = 0f;
+			
 			float drSelectedStrikeChangein5secCeLtp = 0f;
 			float drSelectedStrikeChangein5secPeLtp = 0f;
 			
@@ -469,6 +481,7 @@ public class V2GreeksMovementAnalyzerThread extends AnalyticsBaseClass implement
 					if (aGreek.getTradingSymbol().equals(prevGreeks.getTradingSymbol())) {
 						drSelectedStrikeChangein5secCeTheta = drSelectedStrikeChangein5secCeTheta + (Math.abs(aGreek.getTheta()) - Math.abs(prevGreeks.getTheta()));
 						drSelectedStrikeChangein5secCeLtp = drSelectedStrikeChangein5secCeLtp + (Math.abs(aGreek.getLtp()) - Math.abs(prevGreeks.getLtp()));
+						drSelectedStrikeChangein5secCeGamma = drSelectedStrikeChangein5secCeGamma + (Math.abs(aGreek.getGamma ()) - Math.abs(prevGreeks.getGamma()));
 					}
 				}
 			}
@@ -482,6 +495,7 @@ public class V2GreeksMovementAnalyzerThread extends AnalyticsBaseClass implement
 					if (aGreek.getTradingSymbol().equals(prevGreeks.getTradingSymbol())) {
 						drSelectedStrikeChangein5secPeTheta = drSelectedStrikeChangein5secPeTheta + (Math.abs(aGreek.getTheta()) - Math.abs(prevGreeks.getTheta()));
 						drSelectedStrikeChangein5secPeLtp = drSelectedStrikeChangein5secPeLtp + (Math.abs(aGreek.getLtp()) - Math.abs(prevGreeks.getLtp()));
+						drSelectedStrikeChangein5secPeGamma = drSelectedStrikeChangein5secPeGamma + (Math.abs(aGreek.getGamma()) - Math.abs(prevGreeks.getGamma()));
 					}
 				}
 			}
@@ -527,6 +541,9 @@ public class V2GreeksMovementAnalyzerThread extends AnalyticsBaseClass implement
 			
 			drSelectedStrikeAccumulatedChangein5secCeTheta = drSelectedStrikeAccumulatedChangein5secCeTheta + drSelectedStrikeChangein5secCeTheta;
 			drSelectedStrikeAccumulatedChangein5secPeTheta = drSelectedStrikeAccumulatedChangein5secPeTheta + drSelectedStrikeChangein5secPeTheta;
+			
+			drSelectedStrikeAccumulatedChangein5secCeGamma = drSelectedStrikeAccumulatedChangein5secCeGamma + drSelectedStrikeChangein5secCeGamma;
+			drSelectedStrikeAccumulatedChangein5secPeGamma = drSelectedStrikeAccumulatedChangein5secPeGamma + drSelectedStrikeChangein5secPeGamma;
 			
 			drSelectedStrikeAccumulatedChangein5secCeLtp = drSelectedStrikeAccumulatedChangein5secCeLtp + drSelectedStrikeChangein5secCeLtp;
 			drSelectedStrikeAccumulatedChangein5secPeLtp = drSelectedStrikeAccumulatedChangein5secPeLtp + drSelectedStrikeChangein5secPeLtp;
@@ -580,6 +597,9 @@ public class V2GreeksMovementAnalyzerThread extends AnalyticsBaseClass implement
 			
 			ratioMap.put("drSelectedStrikeAccumulatedChangein5secCeTheta",(float) drSelectedStrikeAccumulatedChangein5secCeTheta);
 			ratioMap.put("drSelectedStrikeAccumulatedChangein5secPeTheta",(float) drSelectedStrikeAccumulatedChangein5secPeTheta);
+			
+			ratioMap.put("drSelectedStrikeAccumulatedChangein5secCeGamma",(float) drSelectedStrikeAccumulatedChangein5secCeGamma);
+			ratioMap.put("drSelectedStrikeAccumulatedChangein5secPeGamma",(float) drSelectedStrikeAccumulatedChangein5secPeGamma);
 			
 			ratioMap.put("drSelectedStrikeAccumulatedChangein5secCeLtp",(float) drSelectedStrikeAccumulatedChangein5secCeLtp);
 			ratioMap.put("drSelectedStrikeAccumulatedChangein5secPeLtp",(float) drSelectedStrikeAccumulatedChangein5secPeLtp);
@@ -637,15 +657,24 @@ public class V2GreeksMovementAnalyzerThread extends AnalyticsBaseClass implement
 			float drSelectedStrikeT5Changein5secCeTheta = 0f;
 			float drSelectedStrikeT5Changein5secPeTheta = 0f;
 			
+			float drSelectedStrikeT5Changein5secCeGamma = 0f;
+			float drSelectedStrikeT5Changein5secPeGamma = 0f;
+			
 			float drOTMStrikeT5Changein5secCeTheta = 0f;
 			float drOTMStrikeT5Changein5secPeTheta = 0f;
+			
+			float drOTMStrikeT5Changein5secCeGamma = 0f;
+			float drOTMStrikeT5Changein5secPeGamma = 0f;
+			
 			for(OptionGreek aGreek: selectedT5AllCEGreeks) {
 				float delta = Math.abs(aGreek.getDelta()) ;
 				for(OptionGreek prevGreeks: prevCeOptionGreeks) {
 					if (aGreek.getTradingSymbol().equals(prevGreeks.getTradingSymbol())) {
 						drSelectedStrikeT5Changein5secCeTheta = drSelectedStrikeT5Changein5secCeTheta + (Math.abs(aGreek.getTheta()) - Math.abs(prevGreeks.getTheta()));
+						drSelectedStrikeT5Changein5secCeGamma = drSelectedStrikeT5Changein5secCeGamma + (Math.abs(aGreek.getGamma()) - Math.abs(prevGreeks.getGamma()));
 						if (delta < 0.6f) {
 							drOTMStrikeT5Changein5secCeTheta = drOTMStrikeT5Changein5secCeTheta + (Math.abs(aGreek.getTheta()) - Math.abs(prevGreeks.getTheta()));
+							drOTMStrikeT5Changein5secCeGamma = drOTMStrikeT5Changein5secCeGamma + (Math.abs(aGreek.getGamma()) - Math.abs(prevGreeks.getGamma()));
 						}
 					}
 				}
@@ -657,8 +686,10 @@ public class V2GreeksMovementAnalyzerThread extends AnalyticsBaseClass implement
 				for(OptionGreek prevGreeks: prevPeOptionGreeks) {
 					if (aGreek.getTradingSymbol().equals(prevGreeks.getTradingSymbol())) {
 						drSelectedStrikeT5Changein5secPeTheta = drSelectedStrikeT5Changein5secPeTheta + (Math.abs(aGreek.getTheta()) - Math.abs(prevGreeks.getTheta()));
+						drSelectedStrikeT5Changein5secPeGamma = drSelectedStrikeT5Changein5secPeGamma + (Math.abs(aGreek.getGamma()) - Math.abs(prevGreeks.getGamma()));
 						if (delta < 0.6f) {
 							drOTMStrikeT5Changein5secPeTheta = drOTMStrikeT5Changein5secPeTheta + (Math.abs(aGreek.getTheta()) - Math.abs(prevGreeks.getTheta()));
+							drOTMStrikeT5Changein5secPeGamma = drOTMStrikeT5Changein5secPeGamma + (Math.abs(aGreek.getGamma()) - Math.abs(prevGreeks.getGamma()));
 						}
 					}
 				}
@@ -666,14 +697,26 @@ public class V2GreeksMovementAnalyzerThread extends AnalyticsBaseClass implement
 			drSelectedStrikeAccumulatedT5Changein5secCeTheta = drSelectedStrikeAccumulatedT5Changein5secCeTheta + drSelectedStrikeT5Changein5secCeTheta;
 			drSelectedStrikeAccumulatedT5Changein5secPeTheta = drSelectedStrikeAccumulatedT5Changein5secPeTheta + drSelectedStrikeT5Changein5secPeTheta;
 			
+			drSelectedStrikeAccumulatedT5Changein5secCeGamma = drSelectedStrikeAccumulatedT5Changein5secCeGamma + drSelectedStrikeT5Changein5secCeGamma;
+			drSelectedStrikeAccumulatedT5Changein5secPeGamma = drSelectedStrikeAccumulatedT5Changein5secPeGamma + drSelectedStrikeT5Changein5secPeGamma;
+			
 			drOTMAccumulatedT5Changein5secCeTheta = drOTMAccumulatedT5Changein5secCeTheta + drOTMStrikeT5Changein5secCeTheta;
 			drOTMAccumulatedT5Changein5secPeTheta = drOTMAccumulatedT5Changein5secPeTheta + drOTMStrikeT5Changein5secPeTheta;
+			
+			drOTMAccumulatedT5Changein5secCeGamma = drOTMAccumulatedT5Changein5secCeGamma + drOTMStrikeT5Changein5secCeGamma;
+			drOTMAccumulatedT5Changein5secPeGamma = drOTMAccumulatedT5Changein5secPeGamma + drOTMStrikeT5Changein5secPeGamma;
 			
 			ratioMap.put("drSelectedStrikeAccumulatedT5Changein5secCeTheta",(float) drSelectedStrikeAccumulatedT5Changein5secCeTheta);
 			ratioMap.put("drSelectedStrikeAccumulatedT5Changein5secPeTheta",(float) drSelectedStrikeAccumulatedT5Changein5secPeTheta);
 			
+			ratioMap.put("drSelectedStrikeAccumulatedT5Changein5secCeGamma",(float) drSelectedStrikeAccumulatedT5Changein5secCeGamma);
+			ratioMap.put("drSelectedStrikeAccumulatedT5Changein5secPeGamma",(float) drSelectedStrikeAccumulatedT5Changein5secPeGamma);
+			
 			ratioMap.put("drOTMAccumulatedT5Changein5secCeTheta",(float) drOTMAccumulatedT5Changein5secCeTheta);
 			ratioMap.put("drOTMAccumulatedT5Changein5secPeTheta",(float) drOTMAccumulatedT5Changein5secPeTheta);
+			
+			ratioMap.put("drOTMAccumulatedT5Changein5secCeGamma",(float) drOTMAccumulatedT5Changein5secCeGamma);
+			ratioMap.put("drOTMAccumulatedT5Changein5secPeGamma",(float) drOTMAccumulatedT5Changein5secPeGamma);
 			
 			prevCeOptionGreeks = ceOptionGreeks;
 			prevPeOptionGreeks = peOptionGreeks;
@@ -1040,6 +1083,9 @@ public class V2GreeksMovementAnalyzerThread extends AnalyticsBaseClass implement
 					+ ", drITMChangein5secAvgCeIv, drITMChangein5secAvgPeIv"
 					+ ", drSelectedStrikeAccumulatedT5Changein5secCeTheta, drSelectedStrikeAccumulatedT5Changein5secPeTheta"
 					+ ", drOTMAccumulatedT5Changein5secCeTheta, drOTMAccumulatedT5Changein5secPeTheta"
+					+ ", drSelectedStrikeAccumulatedT5Changein5secCeGamma, drSelectedStrikeAccumulatedT5Changein5secPeGamma"
+					+ ", drOTMAccumulatedT5Changein5secCeGamma, drOTMAccumulatedT5Changein5secPeGamma"
+					+ ", drSelectedStrikeAccumulatedChangein5secCeGamma, drSelectedStrikeAccumulatedChangein5secPeGamma"
 					
 					+ ")" 
 					
@@ -1117,6 +1163,15 @@ public class V2GreeksMovementAnalyzerThread extends AnalyticsBaseClass implement
 
 					+ "," + ratioMap.get("drOTMAccumulatedT5Changein5secCeTheta")
 					+ "," + ratioMap.get("drOTMAccumulatedT5Changein5secPeTheta")
+					
+					+ "," + ratioMap.get("drSelectedStrikeAccumulatedT5Changein5secCeGamma")
+					+ "," + ratioMap.get("drSelectedStrikeAccumulatedT5Changein5secPeGamma")
+					
+					+ "," + ratioMap.get("drOTMAccumulatedT5Changein5secCeGamma")
+					+ "," + ratioMap.get("drOTMAccumulatedT5Changein5secPeGamma")
+					
+					+ "," + ratioMap.get("drSelectedStrikeAccumulatedChangein5secCeGamma")
+					+ "," + ratioMap.get("drSelectedStrikeAccumulatedChangein5secPeGamma")
 					
 					+ ")";
 			//System.out.println("insertSql="+insertSql);
@@ -1215,6 +1270,6 @@ public class V2GreeksMovementAnalyzerThread extends AnalyticsBaseClass implement
 	}
 	
 	public static void main(String[] args) {
-		new V2GreeksMovementAnalyzerThread("NIFTY", "2026-11-16 09:16:00");
+		new V2GreeksMovementAnalyzerThread("NIFTY", "2026-11-19 09:16:00");
 	}
 }
