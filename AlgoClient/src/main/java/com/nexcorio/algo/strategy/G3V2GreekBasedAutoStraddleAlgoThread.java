@@ -29,6 +29,7 @@ public class G3V2GreekBasedAutoStraddleAlgoThread extends G3BaseClass implements
 	public Integer dependentInstrumentId = null;
 	
 	public float firstOrderDelta = -1f;
+	public boolean useDynamicRollingPts = false;
 	
 	public G3V2GreekBasedAutoStraddleAlgoThread(Long napAlgoId, String backTestDateStr) {
 		super(napAlgoId);
@@ -51,6 +52,11 @@ public class G3V2GreekBasedAutoStraddleAlgoThread extends G3BaseClass implements
 			float maxLowestpointReached = 0f;
 			Date maxLowestpointReachedAt = getCurrentTime();
 			float maxTrailingProfit = 0f;
+			
+			if (useDynamicRollingPts) {
+				float vix = getPriceFromTicks("VIX");
+				indexPoints = vix*5f;
+			}
 			
 			printFields(this);
 			
@@ -346,7 +352,9 @@ public class G3V2GreekBasedAutoStraddleAlgoThread extends G3BaseClass implements
 				fieldname = "drotmaccumulatedt5changein5seccegamma as peGreek, drotmaccumulatedt5changein5secpegamma as ceGreek";
 			} else if (greekname.equalsIgnoreCase("V2SelctdAccmlChangeInGamma")) {
 				fieldname = "drselectedstrikeaccumulatedchangein5seccegamma as peGreek, drselectedstrikeaccumulatedchangein5secpegamma as ceGreek";
-			}
+			} else if (greekname.equalsIgnoreCase("V2OtmT5AccmlChangeInTheta")) {
+				fieldname = "drotmaccumulatedt5changein5seccetheta as peGreek, drotmaccumulatedt5changein5secpetheta as ceGreek";
+			} 
 			
 			
 			Integer instrumentIdToUse = this.mainInstrument.getId().intValue();
